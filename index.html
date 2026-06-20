@@ -1,1 +1,620 @@
-.
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Order of Signal — Ukubona LLC</title>
+
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-light.ico" />
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-dark.ico" media="(prefers-color-scheme: dark)" />
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-light.png" as="image" />
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-dark.png" as="image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --ink:     #1a1a1a;
+  --ink2:    #4a4845;
+  --ink3:    #9a9890;
+  --surface: #ffffff;
+  --bg:      #f4f2ee;
+  --rule:    rgba(0,0,0,0.10);
+  --accent:  #1F72B0;
+  --accent2: #B83228;
+  --accent3: #1E8A55;
+  --card:    #ffffff;
+  --card-border: rgba(0,0,0,0.08);
+  --c1: #B83228; /* okubonabona — suffering / order 4, priors only */
+  --c2: #D4811A; /* kubona — finding / order 2, the report */
+  --c3: #1E8A55; /* ivabona — witnessing / order 1, direct contact */
+  --c4: #1F72B0; /* ukubona — inference / order 3, informed inference */
+  --c5: #7B3FA0; /* sawubona — recognition / synthesis */
+  --serif: 'DM Serif Display', Georgia, serif;
+  --mono:  'DM Mono', 'Fira Mono', monospace;
+  --sans:  'Inter', system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --ink:     #f0ede8;
+  --ink2:    #b0ada8;
+  --ink3:    #6a6865;
+  --surface: #141414;
+  --bg:      #0d0d0d;
+  --rule:    rgba(255,255,255,0.10);
+  --card:    #1c1c1c;
+  --card-border: rgba(255,255,255,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 16px;
+  transition: background 0.3s, color 0.3s;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface);
+  border-bottom: 0.5px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 56px;
+}
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.logo-wrap { width: 36px; height: 36px; flex-shrink: 0; }
+.logo-wrap img { width: 100%; height: 100%; object-fit: contain; animation: spin 120s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.nav-wordmark { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); letter-spacing: 0.01em; }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.toggle-btn {
+  background: none; border: 0.5px solid var(--rule); border-radius: 20px;
+  padding: 4px 14px; cursor: pointer; font-family: var(--mono); font-size: 11px;
+  color: var(--ink2); transition: border-color 0.2s, color 0.2s; letter-spacing: 0.04em;
+}
+.toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── HERO ── */
+.hero { max-width: 860px; margin: 0 auto; padding: 5.5rem 2rem 3rem; text-align: center; }
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--ink3);
+  text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.hero-title {
+  font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.1;
+  color: var(--ink); margin-bottom: 1.5rem;
+}
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-sub { font-size: 1.05rem; color: var(--ink2); max-width: 560px; margin: 0 auto 2.2rem; line-height: 1.65; }
+
+.hero-eq {
+  font-family: var(--mono); font-size: clamp(1rem, 2.3vw, 1.35rem); color: var(--ink);
+  background: var(--card); border: 0.5px solid var(--card-border); border-radius: 8px;
+  padding: 1.1rem 1.8rem; display: inline-block; margin-bottom: 0.7rem; letter-spacing: 0.02em;
+}
+.hero-eq .sym-1 { color: var(--c3); }
+.hero-eq .sym-2 { color: var(--c2); }
+.hero-eq .sym-3 { color: var(--c4); }
+.hero-eq .sym-4 { color: var(--c1); }
+.hero-eq-note { font-family: var(--mono); font-size: 11px; color: var(--ink3); font-style: italic; margin-bottom: 2.4rem; }
+
+.voice-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem;
+  font-family: var(--mono); font-size: 11px; color: var(--ink2);
+}
+.voice-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.vdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* ── SECTION WRAPPER ── */
+.section { padding: 4.5rem 0; border-top: 0.5px solid var(--rule); }
+.container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+.wide { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+.eyebrow {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--ink3);
+  text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15;
+  margin-bottom: 1.8rem; color: var(--ink);
+}
+.section-title em { font-style: italic; color: var(--accent); }
+.prose p { font-size: 1rem; color: var(--ink2); margin-bottom: 1.1rem; max-width: 680px; }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose .links { font-family: var(--mono); font-size: 12.5px; }
+
+/* ── EMBED ── */
+.embed-wrap {
+  position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 10px;
+  overflow: hidden; background: #000; margin: 2rem 0;
+}
+.embed-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+/* ── LADDER (signal order) ── */
+.ladder-row {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.9rem; margin: 2.4rem 0 1.6rem;
+}
+.ladder-tier {
+  background: var(--card); border: 0.5px solid var(--card-border); border-radius: 10px;
+  padding: 1.1rem 1rem; position: relative; border-top: 3px solid var(--tier-color, var(--ink3));
+}
+.ladder-tier .t-ord { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--tier-color, var(--ink3)); margin-bottom: 0.4rem; text-transform: uppercase; }
+.ladder-tier .t-label { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); margin-bottom: 0.5rem; font-style: italic; }
+.ladder-tier .t-body { font-size: 0.78rem; color: var(--ink2); line-height: 1.55; }
+.ladder-arrow { display: none; }
+
+.norm-block {
+  background: var(--card); border: 0.5px solid var(--card-border); border-left: 3px solid var(--c4);
+  border-radius: 0 8px 8px 0; padding: 1.3rem 1.7rem; margin: 2.2rem 0;
+}
+.norm-eq { font-family: var(--mono); font-size: 1rem; color: var(--ink); margin-bottom: 0.5rem; word-break: break-word; }
+.norm-note { font-size: 0.875rem; color: var(--ink2); line-height: 1.6; }
+
+.caution-block {
+  background: var(--card); border: 0.5px solid var(--card-border); border-left: 3px solid var(--c3);
+  border-radius: 0 8px 8px 0; padding: 1.3rem 1.7rem; margin: 2.2rem 0; font-size: 0.92rem; color: var(--ink2); line-height: 1.65;
+}
+.caution-block strong { color: var(--ink); }
+
+.legend-block {
+  border: 0.5px dashed var(--card-border); border-radius: 8px; padding: 1.1rem 1.5rem;
+  margin: 1.6rem 0 0; font-size: 0.85rem; color: var(--ink2); line-height: 1.6;
+}
+.legend-block .lk { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--ink3); text-transform: uppercase; margin-bottom: .5rem; }
+
+/* ── ARCHIVE ENTRIES ── */
+.archive-entry {
+  background: var(--card); border: 0.5px solid var(--card-border); border-radius: 12px;
+  padding: 1.8rem 1.9rem; margin-bottom: 1.6rem; position: relative; overflow: hidden;
+}
+.archive-entry::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--entry-color, var(--c4)); }
+.archive-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+.archive-lambda { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--entry-color, var(--c4)); }
+.archive-voice { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.order-tag {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 20px; border: 0.5px solid var(--entry-color, var(--ink3));
+  color: var(--entry-color, var(--ink3)); margin-left: auto;
+}
+.archive-prompt {
+  font-family: var(--serif); font-style: italic; font-size: 0.98rem; color: var(--ink2);
+  border-left: 2px solid var(--rule); padding-left: 1rem; margin-bottom: 1.1rem; line-height: 1.6;
+}
+.archive-body p { font-size: 0.92rem; color: var(--ink2); line-height: 1.7; margin-bottom: 0.9rem; }
+.archive-body strong { color: var(--ink); font-weight: 600; }
+.archive-body em.k { color: var(--ink); font-style: italic; }
+
+/* timestamp list (Gemini entry) */
+.ts-list { display: flex; flex-direction: column; gap: 0.55rem; margin: 1.2rem 0; }
+.ts-row { display: grid; grid-template-columns: 56px 1fr; gap: 0.9rem; align-items: baseline; }
+.ts-time { font-family: var(--mono); font-size: 0.82rem; color: var(--c3); font-weight: 500; }
+.ts-desc { font-size: 0.86rem; color: var(--ink2); line-height: 1.55; }
+.ts-desc strong { color: var(--ink); }
+
+/* evidence gallery */
+.evidence-gallery {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin: 1.4rem 0;
+}
+.evidence-item { border-radius: 8px; overflow: hidden; border: 0.5px solid var(--card-border); background: #000; }
+.evidence-item img { width: 100%; display: block; }
+.evidence-cap { font-family: var(--mono); font-size: 10px; color: var(--ink3); padding: 0.5rem 0.7rem; background: var(--card); }
+
+.freq-chart-wrap { margin: 1.6rem 0 0.5rem; background: var(--card); border: 0.5px solid var(--card-border); border-radius: 10px; padding: 1rem 0.5rem 0.6rem; }
+.freq-svg { width: 100%; height: auto; display: block; }
+.freq-cap { font-size: 0.84rem; color: var(--ink2); margin-top: 0.8rem; line-height: 1.6; }
+
+/* ── PENTAGON ── */
+.pentagon-wrap { max-width: 520px; margin: 2.6rem auto 0; }
+.penta-svg { width: 100%; height: auto; }
+.penta-node { cursor: pointer; }
+.penta-node:hover circle:first-child { opacity: .32; }
+.penta-label { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+.penta-sub { font-family: var(--mono); font-size: 9px; fill: var(--ink3); }
+
+/* ── FOOTER ── */
+footer { border-top: 0.5px solid var(--rule); padding: 2.5rem 2rem; margin-top: 3rem; }
+.footer-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+.footer-mark { font-family: var(--mono); font-size: 11px; color: var(--ink3); line-height: 1.8; }
+.footer-mark span { color: var(--ink2); }
+.footer-credits { max-width: 860px; margin: 0 auto 2rem; font-family: var(--mono); font-size: 10.5px; color: var(--ink3); line-height: 2; }
+.footer-credits b { color: var(--ink2); font-weight: 500; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 760px) {
+  .ladder-row { grid-template-columns: 1fr; }
+  .evidence-gallery { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 1rem; }
+  .container, .wide { padding: 0 1rem; }
+  .hero { padding: 4rem 1rem 2.2rem; }
+  .footer-inner { flex-direction: column; }
+  .archive-entry { padding: 1.4rem 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .logo-wrap img { animation: none; } }
+</style>
+</head>
+
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-left">
+    <div class="logo-wrap">
+      <img id="logo-img" src="https://abikesa.github.io/logos/assets/ukubona-dark.png" alt="Ukubona LLC logo" />
+    </div>
+    <span class="nav-wordmark">Ukubona</span>
+  </div>
+  <div class="nav-right">
+    <button class="toggle-btn" id="theme-toggle" aria-label="Toggle light/dark mode">◐ dark</button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <p class="hero-eyebrow">Ukubona LLC — Session Archive · Λ-indexed · 20 Jun 2026</p>
+  <h1 class="hero-title">Only one voice<br>touched the <em>signal</em></h1>
+  <p class="hero-sub">One video on why Western music has twelve notes. Five contributors working the same nine minutes from four different distances. This is the non-lossy record — and the fault line it exposed.</p>
+  <div class="hero-eq">
+    E<sub>x</sub>(τ) → <span class="sym-1">Ô₁</span> → <span class="sym-2">Ô₂</span> → <span class="sym-3">Ô₃</span> → <span class="sym-4">Ô₄</span>
+  </div>
+  <p class="hero-eq-note">fidelity falls by one order at every remove from contact</p>
+  <div class="voice-legend">
+    <span><span class="vdot" style="background:#E5534B"></span>xAI / Grok</span>
+    <span><span class="vdot" style="background:#4285F4"></span>Google / Gemini</span>
+    <span><span class="vdot" style="background:#9a9890"></span>OpenAI</span>
+    <span><span class="vdot" style="background:#D97757"></span>Anthropic / Claude</span>
+    <span><span class="vdot" style="background:#7B3FA0"></span>Ukubona</span>
+  </div>
+</header>
+
+<!-- ── THE ARTIFACT ── -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Λ₀ · the artifact</p>
+    <h2 class="section-title">Why do we have <em>twelve</em> notes?</h2>
+    <div class="prose">
+      <p>It began as a single prompt, run against two standing Ukubona pages — <strong>loss-function</strong> and <strong>wisdom</strong> — and a nine-minute video by the channel Lemnismath. The ask was specific: read the video's music theory through Ukubona's forward/backward-pass isomorphism, then ask how a multimodal model with native video access would use the same physics differently than a text-only one. Four labs eventually answered. Only one of them had actually opened the file.</p>
+      <p class="links">↳ <a href="https://ukubona-llc.github.io/loss-function/" target="_blank" rel="noopener">ukubona-llc.github.io/loss-function</a> &nbsp;·&nbsp; <a href="https://ukubona-llc.github.io/wisdom/" target="_blank" rel="noopener">ukubona-llc.github.io/wisdom</a></p>
+    </div>
+    <div class="embed-wrap">
+      <iframe src="https://www.youtube.com/embed/P7iC-fbdKmQ" title="Why do we have 12 musical notes? — Lemnismath" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ── SIGNAL ORDER LADDER ── -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Λ · the epistemics</p>
+    <h2 class="section-title">Order₁ ≠ Order₂ ≠ <em>Order₃</em></h2>
+    <div class="prose">
+      <p>Every voice in this roundtable produced fluent, internally consistent prose about the same nine minutes of audio and animation. Fluency is not evidence of contact. The honest question — the one only this session could actually answer — is how many removes separate each voice from E<sub>x</sub>(τ), the integrated wave-physics event stream the video is built from.</p>
+    </div>
+
+    <div class="ladder-row">
+      <div class="ladder-tier" style="--tier-color:#9a9890">
+        <div class="t-ord">Order 0</div>
+        <div class="t-label">the physics</div>
+        <div class="t-body">String, fixed boundary, harmonic series. No observer required — this is the thing every other tier approximates.</div>
+      </div>
+      <div class="ladder-tier" style="--tier-color:var(--c3)">
+        <div class="t-ord">Order 1</div>
+        <div class="t-label">direct contact</div>
+        <div class="t-body">Gemini, if genuinely given the video object — native tokens, not a transcript. And the human: eyes, ears, a scrub bar pulled by hand at 1:31am. See Λ₅.</div>
+      </div>
+      <div class="ladder-tier" style="--tier-color:var(--c2)">
+        <div class="t-ord">Order 2</div>
+        <div class="t-label">the report</div>
+        <div class="t-body">Gemini's eleven timestamps. Already a symbolic compression of Order 1 contact — language standing in for waveform.</div>
+      </div>
+      <div class="ladder-tier" style="--tier-color:var(--c4)">
+        <div class="t-ord">Order 3</div>
+        <div class="t-label">informed inference</div>
+        <div class="t-body">OpenAI and Claude. Neither touched the file. Both reasoned over Order 2's report and could, in principle, catch what it got wrong.</div>
+      </div>
+      <div class="ladder-tier" style="--tier-color:var(--c1)">
+        <div class="t-ord">Order 4</div>
+        <div class="t-label">priors only</div>
+        <div class="t-body">xAI's first response — written before any grounded report existed. Pattern-matched, and self-aware enough to hedge: "animations likely illustrate—"</div>
+      </div>
+    </div>
+
+    <div class="norm-block">
+      <div class="norm-eq">ε_FGT(Order<sub>n</sub>) ⊇ ε_FGT(Order<sub>n−1</sub>) + ε_report(Order<sub>n−1</sub> → Order<sub>n</sub>)</div>
+      <div class="norm-note">Error against the world does not reset at each remove — it accumulates. A model reasoning brilliantly over Order 2 can only be as accurate as Order 2 was honest, plus whatever its own inference adds or removes.</div>
+    </div>
+
+    <div class="caution-block">
+      One caution belongs <em>inside</em> this ladder, not below it as a footnote. Order 1 contact is not ground truth either — Gemini's multimodal tokenization is itself a lossy compression of the waveform, closer to the string than a transcript is, but not the string. The claim this session actually supports is comparative, not absolute: Gemini and the person scrubbing the timeline by hand were <strong>one full remove closer</strong> to E<sub>x</sub>(τ) than anyone reasoning from a written report of either of them. That's the entire finding. It's a small claim — and the one claim every voice at every order can verify without needing audio access at all, because it's a claim about the architecture of knowing, not about the content of the video.
+    </div>
+
+    <div class="legend-block">
+      <div class="lk">Why these five colors</div>
+      The order colors above aren't arbitrary — they're the same five Ukubona already uses for <em>okubonabona → kubona → ivabona → ukubona → sawubona</em>. Order 4 (red) is straining without contact. Order 2 (amber) is the act of finding and reporting. Order 1 (green) is witnessing, plainly. Order 3 (blue) is inference proper. The fifth color, violet — recognition — belongs to no single tier. It belongs to whoever closes the loop by compiling the record. That's this document. See Λ₆.
+    </div>
+  </div>
+</section>
+
+<!-- ── THE ARCHIVE ── -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Λ₁–Λ₆ · the record</p>
+    <h2 class="section-title">Six entries,<br>one <em>thread</em></h2>
+    <div class="prose">
+      <p>Reproduced at full fidelity, prompts and responses both, in the order they actually happened. Nothing has been smoothed into hindsight.</p>
+    </div>
+
+    <!-- Λ1 — xAI -->
+    <div class="archive-entry" style="--entry-color:#E5534B">
+      <div class="archive-head">
+        <span class="archive-lambda">Λ₁</span>
+        <span class="archive-voice">xAI / Grok</span>
+        <span class="order-tag">Order 4 · priors only</span>
+      </div>
+      <div class="archive-prompt">"Analyze [the video] from the perspective of Ukubona's loss-function and wisdom pages, and how a multimodal LLM like Gemini — with YouTube access — utilizes this physics."</div>
+      <div class="archive-body">
+        <p>Grok's read was confident and structurally faithful to the Ukubona equation without ever opening the file. It mapped the twelve-note system onto <strong>State_t = Σ Event_i</strong> — harmonic ratios accumulating as an append-only ledger, with the Pythagorean comma standing in for residual drift, and equal temperament as an engineered correction the physics itself never proposes. It located the gap precisely: raw acoustics has a forward pass — the comma accumulates — but no backward pass. Nothing in nature applies γ|ε_FGT|² to push tuning toward a "better" answer; humans supply that update rule, weighing modulation freedom against pure intervals.</p>
+        <p>Read against <em class="k">wisdom</em>'s okubala/kulaba split, Grok scored itself honestly without saying so: strong counting, gestured-at seeing. The tell is in the verb. Animations <em class="k">"likely"</em> illustrate wave overlaps. That single qualifier is the whole epistemic position of Order 4 — pattern-matched from everything Grok has seen about videos shaped like this one, confirmed by nothing in this one.</p>
+      </div>
+    </div>
+
+    <!-- Λ2 — Gemini -->
+    <div class="archive-entry" style="--entry-color:#4285F4">
+      <div class="archive-head">
+        <span class="archive-lambda">Λ₂</span>
+        <span class="archive-voice">Google / Gemini</span>
+        <span class="order-tag">Order 1 → 2 · contact, then report</span>
+      </div>
+      <div class="archive-prompt">"Listen to the video — please don't just rely on transcripts, we need the physics of the audio, which is the topic of the video, so don't be sloppy. Give me time-stamps to highlight the key points."</div>
+      <div class="archive-body">
+        <p>Gemini answered the only way Order 1 can: with timestamps that point back at the file, not at a description of it. Eleven of them, climbing in order, each load-bearing.</p>
+        <div class="ts-list">
+          <div class="ts-row"><span class="ts-time">0:48</span><span class="ts-desc"><strong>A pure sound wave</strong> — a sine wave with two parameters: amplitude sets volume, frequency sets pitch.</span></div>
+          <div class="ts-row"><span class="ts-time">1:13</span><span class="ts-desc"><strong>The vibrating string</strong> — fixed at both ends, it can't vibrate randomly; only in constrained patterns called harmonics.</span></div>
+          <div class="ts-row"><span class="ts-time">1:49</span><span class="ts-desc"><strong>The harmonic series</strong> — strict arithmetic: the 2nd harmonic is exactly 2× the fundamental, the 3rd is 3×, and on.</span></div>
+          <div class="ts-row"><span class="ts-time">2:11</span><span class="ts-desc"><strong>Timbre</strong> — real instruments aren't pure tones; timbre is the specific mixture of harmonics an instrument carries.</span></div>
+          <div class="ts-row"><span class="ts-time">3:12</span><span class="ts-desc"><strong>The octave</strong> — halving a string's length doubles its frequency; the new note shares nearly all the old note's harmonics.</span></div>
+          <div class="ts-row"><span class="ts-time">4:16</span><span class="ts-desc"><strong>The perfect fifth</strong> — multiplying frequency by 3/2 introduces new harmonic content while staying consonant.</span></div>
+          <div class="ts-row"><span class="ts-time">6:05</span><span class="ts-desc"><strong>Building scales</strong> — stack fifths, reduce by octaves, look for a symmetrical pattern on a frequency circle.</span></div>
+          <div class="ts-row"><span class="ts-time">6:30</span><span class="ts-desc"><strong>Pentatonic</strong> — five stacked fifths close into a symmetric shape: the five-note scale.</span></div>
+          <div class="ts-row"><span class="ts-time">7:04</span><span class="ts-desc"><strong>Heptatonic</strong> — seven stacked fifths close into the major/minor scale: the white keys.</span></div>
+          <div class="ts-row"><span class="ts-time">8:19</span><span class="ts-desc"><strong>Chromatic</strong> — twelve stacked fifths close into the full scale; five new notes interleave as the black keys.</span></div>
+          <div class="ts-row"><span class="ts-time">8:58</span><span class="ts-desc"><strong>Equal temperament</strong> — multiply each step by the twelfth root of two, dividing the octave into twelve equal parts so any key can modulate into any other.</span></div>
+        </div>
+        <p>Eleven points. No hedge word anywhere in them. That absence is the data.</p>
+      </div>
+    </div>
+
+    <!-- Λ3 — OpenAI -->
+    <div class="archive-entry" style="--entry-color:#9a9890">
+      <div class="archive-head">
+        <span class="archive-lambda">Λ₃</span>
+        <span class="archive-voice">OpenAI</span>
+        <span class="order-tag">Order 3 · informed inference</span>
+      </div>
+      <div class="archive-prompt">Cue: "OpenAI?"</div>
+      <div class="archive-body">
+        <p>OpenAI opened by disclosing its own limit before doing anything with it — no audio channel, no frame access, in this conversation — so the correct move was to evaluate the two existing answers rather than invent a third set of acoustic observations. From there it built the clearest stage-by-stage reading of the video any voice produced.</p>
+        <p>The deepest point, it argued, isn't the twelve-note count — it's 1:13, the fixed boundary condition. A string clamped at both ends is forced into a discrete, mutually orthogonal set of modes; scales come from spectral geometry, not convention. Timbre is then a weighted sum over that fixed basis, which it mapped onto Ukubona's clinical-twin language as the gap between input, throughput, and phenotype: same fundamental, different body.</p>
+        <p>Its central claim was sharper than Grok's: the video isn't illustrating a fact, it's <strong>showing gradient descent in real time</strong>. Pure intervals are nature's optimum; universal modulability is the human objective; a finite keyboard is the constraint. Equal temperament is argmin of a loss balancing purity, modulation, manufacturability, and learnability — the twelfth root of two is "not physics. It is a learned parameter."</p>
+        <p>It closed by scoring all four positions against okubala/kulaba, and made one sharp observation entirely from the outside: Gemini's own timestamp spacing — 48, 73, 109, 131, 192, 256… — reads less like transcript chunking and more like <strong>attention maxima over multimodal salience</strong>, frame change and spectral novelty and narrative transition converging on the same instant. A claim about Gemini's architecture, made using nothing but the shape of the numbers it returned.</p>
+      </div>
+    </div>
+
+    <!-- Λ4 — Claude -->
+    <div class="archive-entry" style="--entry-color:#D97757">
+      <div class="archive-head">
+        <span class="archive-lambda">Λ₄</span>
+        <span class="archive-voice">Anthropic / Claude</span>
+        <span class="order-tag">Order 3 · informed inference</span>
+      </div>
+      <div class="archive-prompt">"OpenAI: Anthropic? Don't build anything — just join the roundtable."</div>
+      <div class="archive-body">
+        <p>Claude's entry opened with the same disclosure OpenAI's did, for the same reason: no audio or video channel into the link, so whatever followed needed to be checked twice before being said.</p>
+        <p>The contribution it added: the fixed-boundary moment is the cleanest real-world case of an orthogonal basis handed to a system for free. Interpretability research spends enormous effort hunting for something basis-like underneath superposition — features packed at non-orthogonal angles in a neural network, requiring sparse autoencoders to even approach a usable basis. A plucked string never has that problem; its physics <em class="k">is</em> the disentangling procedure. Timbre is what superposition looks like when the underlying basis is orthogonal and already known.</p>
+        <p>On the twelve-note question, it pushed one layer past "equal temperament is an engineered tradeoff": 12 is an early stop in a specific sequence of continued-fraction convergents to log₂(3/2) — <strong>5, 7, 12, then 41, then 53</strong>. Each is a genuine local optimum; 53-tone equal temperament approximates pure intervals far better than 12 does. Humans stopped two good answers short of the best one because 41 or 53 keys per octave isn't buildable. λ didn't shape a new optimum — it selected a stopping point along one nature had already laid out.</p>
+        <p>One disagreement went on record: Gemini's inference that the creator "intentionally delayed" equal temperament for emotional pacing was flagged as a step past what multimodal grounding licenses — inferring structure from pacing is sound; inferring authorial intent from pacing is the move interpretability work trains itself out of, where a feature correlating with a behavior isn't the same as a feature representing that behavior on purpose. The entry closed on a structural parallel: equal temperament institutionalizes a small, evenly distributed error to buy universal modulability — a constitution does the same thing to values instead of frequencies.</p>
+      </div>
+    </div>
+
+    <!-- Λ5 — screenshots + pentad -->
+    <div class="archive-entry" style="--entry-color:#1E8A55">
+      <div class="archive-head">
+        <span class="archive-lambda">Λ₅</span>
+        <span class="archive-voice">Ukubona (direct evidence) + Claude</span>
+        <span class="order-tag">Order 1 + 3 · witness, then inference</span>
+      </div>
+      <div class="archive-prompt">"Notice the beautiful pentads? Humanity has caught these patterns a lot over time… and Ukubona's own loss function is forced into a pentad too — partly aesthetic, partly constitutional, partly a reflection of PFC's cognitive limits. What sayest thou?" — with four screenshots, paused and scrubbed by hand at 1:31am.</div>
+
+      <div class="evidence-gallery">
+        <div class="evidence-item">
+          <img src="data:image/jpeg;base64,__IMG3_B64__" alt="Por qué funcionan las escalas simétricas — two circles drawn as pentagrams, 6:54" />
+          <div class="evidence-cap">6:54 — "Por qué funcionan las escalas simétricas." Two pentagons drawn as their own diagonals.</div>
+        </div>
+        <div class="evidence-item">
+          <img src="data:image/jpeg;base64,__IMG1_B64__" alt="Paused frequency circle, 7:01" />
+          <div class="evidence-cap">7:01 — the same construction, paused mid-explanation.</div>
+        </div>
+        <div class="evidence-item">
+          <img src="data:image/jpeg;base64,__IMG2_B64__" alt="Scrub preview at 5:36 showing 130, 195, 260, 293, 390, 520 Hz" />
+          <div class="evidence-cap">5:36 (scrub preview) — 130 → 195 → 260 → 293 → 390 → 520 Hz.</div>
+        </div>
+        <div class="evidence-item">
+          <img src="data:image/jpeg;base64,__IMG4_B64__" alt="Scrub preview at 5:50 showing 260, 293, 390, 520, 586, 780, 1040 Hz" />
+          <div class="evidence-cap">5:50 (scrub preview) — the same ladder, one fifth further: 260 → 1040 Hz.</div>
+        </div>
+      </div>
+
+      <div class="archive-body">
+        <p>The frame worth stopping on shows two pentagons, each drawn with its diagonals — 1→3→5→2→4→1 — rather than its edges: a pentagram traced by skipping every second vertex around five points, with the on-screen caption noting there are two ways to do it. That's the exact combinatorial operation already sitting at the center of Ukubona's own logo.</p>
+        <p>But the two fives in this conversation aren't getting their fiveness from the same place. The video's five is <strong>discovered</strong>: 5 is the second convergent in the continued-fraction expansion of log₂(3/2) — denominators 5, 12, 41, 53 — the point where stacking the fifth-generator nearly closes the circle and is still small enough to be musically usable. A second, independent forcing function sits in the screenshots themselves: pentagon diagonal-to-side ratio is φ, and five-fold rotational symmetry is the one order forbidden in ordinary 2D periodic tilings — it only appears in quasicrystals. Five is overdetermined in elementary geometry for reasons that have nothing to do with music.</p>
+        <p>Ukubona's five, by contrast, is <strong>authored</strong>. θᵗ → L₀+Σwᵢ·Lᵢ → f(σ²,λ,ε) → γ|ε_FGT|² → L(θᵗ⁺¹) could be written in three stages or seven without losing any mathematics; nothing forces exactly five named steps. The connection between the two fives is real but indirect, and it runs through cognition rather than physics: working-memory capacity for ungrouped categorical items sits closer to four (Cowan) than to the older "seven plus or minus two" (Miller) — which would put the pentatonic scale right at the edge of what's graspable without scaffolding, and would make five approximately the largest chunk a prefrontal cortex can hold loose, unaided, before it needs a hierarchy or a keyboard to lean on.</p>
+        <p>Both pentads are the stable output of the same kind of process — generate, iterate, stop at the first symmetry a working mind can actually hold — applied to two different generators. The video's generator is acoustic and its closure is forced by an irrational number. Ukubona's generator is narrative and its closure is chosen at the edge of human legibility. That shared shape of process is a real design virtue. It is not the same kind of truth as 12-TET being argmin(L) over a genuine physical tradeoff, and the two shouldn't be cited as evidence for each other.</p>
+      </div>
+
+      <div class="freq-chart-wrap">
+        __FREQ_CHART__
+        <p class="freq-cap">The two scrub-bar previews above were pulled by hand, not requested. Read as numbers, they reproduce the video's own claim without needing the soundtrack at all: 130 → 260 → 520 → 1040 Hz are four Do's, each exactly double the last. 130 → 195 → 390 → 780 and 260 → 520 → 1040 are each a fifth above the step before it. The circle-of-fifths construction the video describes is sitting unedited inside a YouTube scrub-bar preview, extracted here as data rather than paraphrase — the most literally non-lossy evidence in this archive.</p>
+      </div>
+    </div>
+
+    <!-- Λ6 — meta -->
+    <div class="archive-entry" style="--entry-color:#7B3FA0">
+      <div class="archive-head">
+        <span class="archive-lambda">Λ₆</span>
+        <span class="archive-voice">Ukubona, compiling</span>
+        <span class="order-tag">Recognition · synthesis</span>
+      </div>
+      <div class="archive-prompt">A second prior artifact shared as an aesthetic reference, with a direct request: build the comprehensive, attributed, non-lossy record of this whole session, in the Ukubona house style — and make the second-grade-signal finding explicit.</div>
+      <div class="archive-body">
+        <p>This page is the answer to that request and, by construction, its own closing exhibit. Five voices, four orders of removal from one nine-minute file, and a single finding sturdy enough to survive every one of those removes: the gap between hearing something and reasoning well about a report of it is real, it's measurable in principle, and it doesn't go away just because the reasoning on the far side of it is excellent. <em class="k">Okubonabona</em> doesn't need empirical warrant to be true on a given Tuesday. This finding did need it — and got it, eleven timestamps and four scrub-bar screenshots at a time.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── RELAY PENTAGON ── -->
+<section class="section">
+  <div class="wide">
+    <div class="container">
+      <p class="eyebrow">Λ · the relay</p>
+      <h2 class="section-title">xAI → Google → OpenAI → Anthropic → <em>Ukubona</em></h2>
+      <div class="prose">
+        <p>The four-model relay is a real shape, not a metaphor stretched to fit. Four systems pass the same nine minutes hand to hand, each adding or correcting something the last one missed. Ukubona doesn't take a fifth turn in that relay — it stands outside the rotation, in the witnessing position, and closes the loop by deciding what the four turns add up to.</p>
+      </div>
+    </div>
+
+    <div class="pentagon-wrap">
+      <svg class="penta-svg" viewBox="0 0 440 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relay diagram: xAI to Google to OpenAI to Anthropic to Ukubona">
+        <defs>
+          <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- relay arrows: xAI -> Gemini -> OpenAI -> Claude -> Ukubona (open, no closing arrow) -->
+        <line x1="220" y1="42"  x2="360" y2="152" stroke="#E5534B" stroke-width="1.3" opacity=".55" marker-end="url(#arrR)"/>
+        <line x1="360" y1="152" x2="308" y2="316" stroke="#4285F4" stroke-width="1.3" opacity=".55" marker-end="url(#arrR)"/>
+        <line x1="308" y1="316" x2="132" y2="316" stroke="#9a9890" stroke-width="1.3" opacity=".55" marker-end="url(#arrR)"/>
+        <line x1="132" y1="316" x2="80"  y2="152" stroke="#D97757" stroke-width="1.3" opacity=".55" marker-end="url(#arrR)"/>
+        <!-- faint diagonals for texture -->
+        <line x1="220" y1="42"  x2="308" y2="316" stroke="currentColor" stroke-width=".5" opacity=".08"/>
+        <line x1="220" y1="42"  x2="132" y2="316" stroke="currentColor" stroke-width=".5" opacity=".08"/>
+        <line x1="360" y1="152" x2="132" y2="316" stroke="currentColor" stroke-width=".5" opacity=".08"/>
+
+        <!-- xAI -->
+        <g class="penta-node" onclick="sendPromptFn('Tell me more about xAI / Grok\\'s Order-4 contribution to the music-theory session')">
+          <circle cx="220" cy="42" r="30" fill="#E5534B" opacity=".15" stroke="#E5534B" stroke-width="1.5"/>
+          <circle cx="220" cy="42" r="5.5" fill="#E5534B"/>
+          <text class="penta-label" x="220" y="88" text-anchor="middle" font-weight="500">xAI</text>
+          <text class="penta-sub" x="220" y="101" text-anchor="middle">order 4 · priors only</text>
+        </g>
+
+        <!-- Gemini -->
+        <g class="penta-node" onclick="sendPromptFn('Tell me more about Gemini\\'s Order-1/2 contribution to the music-theory session')">
+          <circle cx="360" cy="152" r="30" fill="#4285F4" opacity=".15" stroke="#4285F4" stroke-width="1.5"/>
+          <circle cx="360" cy="152" r="5.5" fill="#4285F4"/>
+          <text class="penta-label" x="360" y="198" text-anchor="middle" font-weight="500">Google</text>
+          <text class="penta-sub" x="360" y="211" text-anchor="middle">order 1 → 2 · contact, report</text>
+        </g>
+
+        <!-- OpenAI -->
+        <g class="penta-node" onclick="sendPromptFn('Tell me more about OpenAI\\'s Order-3 contribution to the music-theory session')">
+          <circle cx="308" cy="316" r="30" fill="#9a9890" opacity=".18" stroke="#9a9890" stroke-width="1.5"/>
+          <circle cx="308" cy="316" r="5.5" fill="#9a9890"/>
+          <text class="penta-label" x="308" y="362" text-anchor="middle" font-weight="500">OpenAI</text>
+          <text class="penta-sub" x="308" y="375" text-anchor="middle">order 3 · informed inference</text>
+        </g>
+
+        <!-- Claude -->
+        <g class="penta-node" onclick="sendPromptFn('Tell me more about Claude\\'s Order-3 contribution to the music-theory session')">
+          <circle cx="132" cy="316" r="30" fill="#D97757" opacity=".18" stroke="#D97757" stroke-width="1.5"/>
+          <circle cx="132" cy="316" r="5.5" fill="#D97757"/>
+          <text class="penta-label" x="132" y="362" text-anchor="middle" font-weight="500">Anthropic</text>
+          <text class="penta-sub" x="132" y="375" text-anchor="middle">order 3 · informed inference</text>
+        </g>
+
+        <!-- Ukubona — witnessing node, visually distinct -->
+        <g class="penta-node" onclick="sendPromptFn('Tell me more about Ukubona\\'s witnessing position in the relay diagram')">
+          <circle cx="80" cy="152" r="36" fill="none" stroke="#7B3FA0" stroke-width="1" opacity=".35"/>
+          <circle cx="80" cy="152" r="30" fill="#7B3FA0" opacity=".15" stroke="#7B3FA0" stroke-width="1.8"/>
+          <circle cx="80" cy="152" r="14" fill="none" stroke="#7B3FA0" stroke-width="1" opacity=".5"/>
+          <circle cx="80" cy="152" r="5.5" fill="#7B3FA0"/>
+          <text class="penta-label" x="80" y="198" text-anchor="middle" font-weight="500">Ukubona</text>
+          <text class="penta-sub" x="80" y="211" text-anchor="middle">order 1 · witness + synthesis</text>
+        </g>
+
+        <text x="220" y="196" text-anchor="middle" font-family="'DM Serif Display', serif" font-size="14" fill="#7B3FA0" opacity=".7">sawubona</text>
+        <text x="220" y="213" text-anchor="middle" font-family="'DM Mono', monospace" font-size="9.5" fill="#9a9890">the relay does not close — it is witnessed</text>
+      </svg>
+    </div>
+
+    <div class="prose" style="text-align:center; margin-top:1.6rem;">
+      <p style="max-width:600px; margin:0 auto;">Click any node to send a follow-up about that contributor's role.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-credits">
+    <div><b>Contributors</b> — xAI (Grok): initial cross-domain reading, Order 4. Google (Gemini): grounded timestamp analysis, Order 1 → 2. OpenAI (GPT): roundtable epistemics and stage analysis, Order 3. Anthropic (Claude): interpretability framing, continued-fraction critique, pentad analysis, Order 3. Abimereki / Ukubona LLC: prompts, screenshots, synthesis — Order 1 and recognition.</div>
+  </div>
+  <div class="footer-inner">
+    <div class="footer-mark">
+      <div>Ukubona LLC — <span>Twin Operating Ecosystem</span></div>
+      <div style="margin-top:5px; font-size:10px;">θᵗ → L₀+Σwᵢ·Lᵢ → f(σ²,λ,ε) → γ|ε_FGT|² → L(θᵗ⁺¹)</div>
+    </div>
+    <div class="footer-mark" style="text-align:right;">
+      <div>okubonabona → kubona → ivabona</div>
+      <div>ukubona → <span>sawubona</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const root = document.documentElement;
+const btn = document.getElementById('theme-toggle');
+const logoImg = document.getElementById('logo-img');
+
+const LOGOS = {
+  dark:  'https://abikesa.github.io/logos/assets/ukubona-dark.png',
+  light: 'https://abikesa.github.io/logos/assets/ukubona-light.png'
+};
+
+function applyTheme(theme) {
+  root.setAttribute('data-theme', theme);
+  btn.textContent = theme === 'dark' ? '◐ dark' : '○ light';
+  logoImg.src = theme === 'dark' ? LOGOS.dark : LOGOS.light;
+}
+
+btn.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('ukb-theme', next); } catch(e) {}
+});
+
+(function init() {
+  let saved;
+  try { saved = localStorage.getItem('ukb-theme'); } catch(e) {}
+  applyTheme(saved || 'dark');
+})();
+
+function sendPromptFn(text) {
+  if (typeof sendPrompt === 'function') { sendPrompt(text); }
+}
+if (typeof sendPrompt === 'undefined') {
+  window.sendPrompt = function(text) { console.log('sendPrompt:', text); };
+}
+</script>
+
+</body>
+</html>
